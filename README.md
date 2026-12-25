@@ -1,6 +1,9 @@
-# uraid
+# uraid – Uncomplicated RAID
 
-Software RAID 1 for Linux without the mdadm homework.
+[![test](https://github.com/dev-mca/uncomplicated-raid/actions/workflows/test.yml/badge.svg)](https://github.com/dev-mca/uncomplicated-raid/actions/workflows/test.yml)
+
+Software RAID 1 for Linux without the mdadm homework. Inspired by ufw, the
+Uncomplicated Firewall. Not affiliated with Unraid.
 
 ```
 sudo uraid create sdb sdc /data     # mirror two empty disks, mounted for good
@@ -39,6 +42,8 @@ It cannot recognise raw data without any signature. Check the serial numbers.
 Needs Linux and `mdadm` (`sudo apt install mdadm`). Build with Go 1.27 or later:
 
 ```
+git clone https://github.com/dev-mca/uncomplicated-raid.git
+cd uncomplicated-raid
 CGO_ENABLED=0 go build -o uraid .
 sudo install uraid /usr/local/bin/
 ```
@@ -71,3 +76,7 @@ test/vm/start.sh /tmp/uraid-vm debian-13-genericcloud-amd64.qcow2
 test/vm/test.sh /tmp/uraid-vm      # once the VM has finished booting
 podman stop uraid-vm
 ```
+
+## License
+
+[MIT](LICENSE)
